@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At i = 1 and h = n, the respective empty Finset products are one. At i = n the iterate of rho_1 is the identity. The first order in the formula range is n = 2, where the two coefficients are each one half.",
+      "clause": "product-formula",
+      "conclusion": "The forward implication forces every coefficient in range to equal the printed quotient. The backward implication follows at the source level from the unique existing tuple having those coefficients. It requires agreement only in that same finite range.",
+      "definitions": "The two factors in the paper are rational expressions with denominator two. The Lean casts precede subtraction, the numerator uses the product from 2 through i, and each denominator summand h uses products from 2 through h and from h through n minus one.",
+      "dependencies": "Theorem 6.4 gives model existence and uniqueness. Lemma 6.3 sends the model equality to the universal equation in Theorem 2.3, which uniquely determines the same rational coefficients.",
+      "hypotheses": "The left side of the equivalence is the Theorem 6.4 equality of rational-linear maps. It applies rho_i to Phi^1 first and then applies rho_1 exactly n minus i times.",
+      "nonvacuity": "Theorem 6.4 supplies a model tuple for every n in range. The paper and fixed result give denominator 2 at n = 2 and the fixed upstream proof identifies the denominator with positive Gamma for n at least 3.",
+      "quantifiers": "Each natural n at least two is considered with any rational sequence c. The sums and comparisons use precisely its first n terms, indexed by the closed interval from one through n.",
+      "scope_and_credit": "This is the formula assertion of Conjecture 2.4 on page 5, proposed by Manetti and Ricciardi. Their checks through n = 12 establish finite cases. The first conjunct of the fixed TrureTuring result gives the full equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the interval contains only i = 1 and the identity gives c_1^1 = -1, as in the bilinear formula on page 3. Multiplication by negative one gives strict positivity in this case.",
+      "clause": "strict-sign",
+      "conclusion": "The implication states that satisfying the model identity forces every signed coefficient to be strictly positive. This covers both parities of n and every index from one to n.",
+      "definitions": "The signed scalar in Lean is rational negative one raised to the natural power n and multiplied by c i. Its order comparison is strict positivity, matching the printed inequality.",
+      "dependencies": "The equation uses the maps on page 16 and the action of Lemma 6.2. The correspondence uses Lemma 6.3 and Theorems 6.4 and 2.3. The last conjunct of the fixed upstream result covers all positive orders.",
+      "hypotheses": "Theorem 6.4 identifies the tuple via an equality on Q[X]. The natural bounds give nonnegative iterate counts. All maps compared kill 1, as required by the paper’s composition algebra.",
+      "nonvacuity": "Theorem 6.4 supplies a coefficient tuple at each positive order and Theorem 2.3 identifies its universal counterpart. The hypothesis of the sign implication is therefore realized for every allowed n.",
+      "quantifiers": "The sign clause ranges over all natural n at least one, all sequences of rational coefficients satisfying the identity for that n, and every index in the closed interval from one through n.",
+      "scope_and_credit": "The strict sign is the final sentence of Manetti and Ricciardi’s Conjecture 2.4. The paper already gives the order-one identity. The strict sign at every order is supplied by TrureTuring’s fixed theorem result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "42c42c56a428badabf0af181cf2caeb44cfa66fc2368f51cc50412a00ceda0dd",
+  "repository": "lean4human/L4H-20261209-165456-E33C-ManettiRicciardiHigherAntibracketCoefficients",
+  "reviewer_operation": "site-review-KTWZIimgoRsmXQZntHJYlMWZYIYC-DyUwf0TojrOec0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen Original statement quotes the full mathematical content of Conjecture 2.4 as a product formula with the empty product convention followed by a separate strict sign assertion. Both have exact README and Lean excerpts below. The assumptions spell out the universal and polynomial identities, with the maps and the domain change justified by Section 6. Existence and uniqueness proved in the paper license using the polynomial identity to characterize the entire tuple. The only n = 1 obligation of the conjecture is the sign, which is covered by the second conjunct.",
+  "source_digest": "da3f9823f9bcfe46ce10d1886128fc6f0050fbb12df81d9b6c8d4146359ab1de",
+  "target_id": "proposition"
+}

@@ -1,0 +1,82 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $n\\ge 2$ and $1\\le i\\le n$, prove that the rational coefficients $c_i^n$ from Theorem 2.3 are given by the following formula. Write\n$$\nA(n,j)=\\frac{n(n-1)-(j-1)(j-2)}{2},\\qquad B(j)=\\frac{(1-j)(j+2)}{2}.\n$$\nThen\n$$\nc_i^n=\\frac{(-1)^n\\prod_{j=2}^{i}A(n,j)}\n{\\sum_{h=2}^{n}h\\left(\\prod_{j=2}^{h}A(n,j)\\right)\n\\left(\\prod_{j=h}^{n-1}B(j)\\right)}.\n$$\nEach empty product equals $1$.",
+      "id": "product-formula",
+      "lean_fragment": "  (∀ n ≥ 2, ∀ c : ℕ → ℚ,\n      manettiRicciardiKoszul (n + 1) = ∑ i ∈ Icc 1 n, c i • (manettiRicciardiRho 1)^[n - i] (manettiRicciardiRho i (manettiRicciardiKoszul 1)) ↔\n        ∀ i ∈ Icc 1 n, c i = manettiRicciardiFormula n i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Also prove $(-1)^n c_i^n>0$ for every $n\\ge i\\ge 1$.",
+      "id": "strict-sign",
+      "lean_fragment": "    ∀ n ≥ 1, ∀ c : ℕ → ℚ,\n      manettiRicciardiKoszul (n + 1) = ∑ i ∈ Icc 1 n, c i • (manettiRicciardiRho 1)^[n - i] (manettiRicciardiRho i (manettiRicciardiKoszul 1)) →\n        ∀ i ∈ Icc 1 n, 0 < (-1) ^ n * c i",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-80442afd00ea6ceed0b79c31dc00dcb6997d919b",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 2.4 specifies the rational coefficients by a product formula for orders n at least two and asserts the strict alternating sign for all orders n at least one. The target tests both assertions by the polynomial model in Theorem 6.4.",
+      "credit": "Marco Manetti and Giulia Ricciardi proposed Conjecture 2.4 and supplied the coefficient characterizations in Theorems 2.3 and 6.4 and their link in Lemma 6.3. They reported checks through n = 12. TrureTuring's fixed result supplies the complete Lean proof.",
+      "motivation": "Higher antibrackets measure how a linear operator departs from being a derivation. The universal expression of Theorem 2.3 reduces their computation to iterated adjoint actions of multiplication operators.",
+      "statement": "For each $n\\ge 2$ and $1\\le i\\le n$, prove that the rational coefficients $c_i^n$ from Theorem 2.3 are given by the following formula. Write\n$$\nA(n,j)=\\frac{n(n-1)-(j-1)(j-2)}{2},\\qquad B(j)=\\frac{(1-j)(j+2)}{2}.\n$$\nThen\n$$\nc_i^n=\\frac{(-1)^n\\prod_{j=2}^{i}A(n,j)}\n{\\sum_{h=2}^{n}h\\left(\\prod_{j=2}^{h}A(n,j)\\right)\n\\left(\\prod_{j=h}^{n-1}B(j)\\right)}.\n$$\nEach empty product equals $1$. Also prove $(-1)^n c_i^n>0$ for every $n\\ge i\\ge 1$.",
+      "title": "Manetti–Ricciardi Conjecture 2.4 on the coefficients of higher antibrackets"
+    },
+    "zh": {
+      "contribution": "猜想 2.4 给出 n 至少为二时的系数乘积公式，并断言从 n 等于一开始的严格交替符号。Lean 目标借助定理 6.4 的多项式模型表达这两项断言。",
+      "credit": "Marco Manetti 与 Giulia Ricciardi 提出猜想 2.4，在定理 2.3 和 6.4 中刻画系数，由引理 6.3 联系两处的刻画，并报告已检验至 n = 12。TrureTuring 的固定声明 result 给出完整的 Lean 证明。",
+      "motivation": "高阶反括号刻画线性算子偏离导子的程度。定理 2.3 将这些反括号表示为乘法算子的迭代伴随作用，因而可以用一组通用有理系数计算。",
+      "statement": "证明对每个 $n\\ge 2$ 和 $1\\le i\\le n$，定理 2.3 的有理系数 $c_i^n$ 由下式给出。记\n$$\nA(n,j)=\\frac{n(n-1)-(j-1)(j-2)}{2},\\qquad B(j)=\\frac{(1-j)(j+2)}{2}.\n$$\n则\n$$\nc_i^n=\\frac{(-1)^n\\prod_{j=2}^{i}A(n,j)}\n{\\sum_{h=2}^{n}h\\left(\\prod_{j=2}^{h}A(n,j)\\right)\n\\left(\\prod_{j=h}^{n-1}B(j)\\right)}.\n$$\n每个空积都取 $1$。再证明对每个 $n\\ge i\\ge 1$，都有 $(-1)^n c_i^n>0$。",
+      "title": "Manetti–Ricciardi 关于高阶反括号系数的猜想 2.4"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165456-E33C-ManettiRicciardiHigherAntibracketCoefficients",
+  "review_scope": {
+    "boundary_cases": "At i = 1 the numerator product is empty, and at h = n the final denominator product is empty. At i = n the iteration exponent is zero. The n = 1 sign uses the known coefficient -1, and the product assertion starts at n = 2.",
+    "correspondence": {
+      "conclusion": "The target equates satisfaction of the polynomial identity with agreement on the displayed product values for n at least two. The second conjunct implies a strict positive signed coefficient from the same identity for n at least one.",
+      "correspondence": "The map of Lemma 6.3 takes Phi^1 to the given linear endomorphism and transports each iterated rho action. Existence and uniqueness in Theorems 6.4 and 2.3 identify the model tuple with the universal one.",
+      "definitions": "Theorems 2.3 and 6.4 characterize the same rational tuple via Lemma 6.3. Section 6 and Lemma 6.2 provide the monomial maps, their signed sum, and the two-sided action by differentiation and multiplication.",
+      "hypotheses": "The product assertion starts at n = 2 and the sign assertion at n = 1. Both use the closed integer range 1 through n. The equation of Theorem 6.4 identifies which tuple a coefficient sequence represents.",
+      "reviewer": "site-review-KTWZIimgoRsmXQZntHJYlMWZYIYC-DyUwf0TojrOec0",
+      "scope": "The target includes both assertions on page 5. The other operator orderings and noncommutative closed forms noted in the archive are follow-up directions. The independent existence question on page 3 is answered by Theorem 2.1.",
+      "source_statement": "ArXiv 1509.09032v3, Section 2, Conjecture 2.4 on printed page 5 specifies a product formula for the rational coefficients of Theorem 2.3 and a strict sign inequality."
+    },
+    "dependencies": "The source correspondence uses (2.1), Theorem 2.3, the maps on page 16, Lemmas 6.2 and 6.3, and Theorem 6.4. Target.lean imports Mathlib, and Solution.lean uses the fixed TrureTuring theorem result.",
+    "domains": "Lean uses natural indices, rational scalars, and rational-linear endomorphisms of Q[X]. The two sides of the model equality lie in the embedded algebra of maps killing the constant one.",
+    "nonvacuity": "Theorem 6.4 supplies a unique rational tuple at each positive order, and every such finite tuple extends to a natural-indexed sequence. The product denominator is positive throughout its stated range by the fixed upstream result evidence.",
+    "preparer": "site-publication-80442afd00ea6ceed0b79c31dc00dcb6997d919b",
+    "reviewer": "site-review-KTWZIimgoRsmXQZntHJYlMWZYIYC-DyUwf0TojrOec0",
+    "source_sha256": "da3f9823f9bcfe46ce10d1886128fc6f0050fbb12df81d9b6c8d4146359ab1de",
+    "target_digest": "bb123fa8ca9d862a10075355ed80104755fdcb65bc959503eed07c953440e388"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marco Manetti",
+      "Giulia Ricciardi"
+    ],
+    "locator": "arXiv:1509.09032v3. Section 2, Conjecture 2.4, printed and PDF page 5. The coefficients are defined in Theorem 2.3 on the same page.",
+    "path": "README.md",
+    "prior_credit": "Manetti and Ricciardi proved the existence and uniqueness of the universal coefficients in Theorem 2.3 and of their polynomial-model counterparts in Theorem 6.4. Their Lemma 6.3 relates the identities. Section 2, p. 3 gives the n = 1 value, and p. 5 records the authors’ finite verification through n = 12.",
+    "revision": "80442afd00ea6ceed0b79c31dc00dcb6997d919b",
+    "sha256": "da3f9823f9bcfe46ce10d1886128fc6f0050fbb12df81d9b6c8d4146359ab1de"
+  },
+  "source_digest": "da3f9823f9bcfe46ce10d1886128fc6f0050fbb12df81d9b6c8d4146359ab1de",
+  "sources": {
+    "README.md": {
+      "sha256": "da3f9823f9bcfe46ce10d1886128fc6f0050fbb12df81d9b6c8d4146359ab1de"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial Finset\n\n/-- `Φ^{m,i}`: the linear endomorphism of `ℚ[x]` sending `x^i` to `x^{m-i}/(m-i)!` and every\nother monomial to `0`. -/\nnoncomputable def manettiRicciardiPhi (m i : ℕ) : ℚ[X] →ₗ[ℚ] ℚ[X] :=\n  (lcoeff ℚ i).smulRight ((1 / ((m - i).factorial : ℚ)) • (X : ℚ[X]) ^ (m - i))\n\n/-- The higher Koszul bracket `Φ^m = ∑_{i=1}^m (-1)^{m-i} Φ^{m,i}`. -/\nnoncomputable def manettiRicciardiKoszul (m : ℕ) : ℚ[X] →ₗ[ℚ] ℚ[X] :=\n  ∑ i ∈ Icc 1 m, ((-1 : ℚ) ^ (m - i)) • manettiRicciardiPhi m i\n\n/-- `ρ_k(Ψ) = (x^k/k! − x^{k+1}∂/(k+1)!) ∘ Ψ − Ψ ∘ (x ∂^{k+1}/(k+1)!)`. -/\nnoncomputable def manettiRicciardiRho (k : ℕ) (Ψ : ℚ[X] →ₗ[ℚ] ℚ[X]) : ℚ[X] →ₗ[ℚ] ℚ[X] :=\n  ((1 / (k.factorial : ℚ)) • LinearMap.mulLeft ℚ ((X : ℚ[X]) ^ k) -\n      (1 / ((k + 1).factorial : ℚ)) •\n        (LinearMap.mulLeft ℚ ((X : ℚ[X]) ^ (k + 1)) ∘ₗ derivative)) ∘ₗ Ψ -\n    Ψ ∘ₗ ((1 / ((k + 1).factorial : ℚ)) •\n      (LinearMap.mulLeft ℚ (X : ℚ[X]) ∘ₗ derivative ^ (k + 1)))\n\n/-- The coefficient conjectured by Manetti and Ricciardi (arXiv:1509.09032, Conjecture 2.4). -/\ndef manettiRicciardiFormula (n i : ℕ) : ℚ :=\n  (-1) ^ n * (∏ j ∈ Icc 2 i, (((n : ℚ) * ((n : ℚ) - 1) - ((j : ℚ) - 1) * ((j : ℚ) - 2)) / 2)) /\n    ∑ h ∈ Icc 2 n, (h : ℚ) *\n      (∏ j ∈ Icc 2 h, (((n : ℚ) * ((n : ℚ) - 1) - ((j : ℚ) - 1) * ((j : ℚ) - 2)) / 2)) *\n      ∏ j ∈ Icc h (n - 1), ((1 - (j : ℚ)) * ((j : ℚ) + 2)) / 2\n\n/-- Manetti–Ricciardi Conjecture 2.4 for the coefficients of Theorem 6.4.\nTheorem 2.3 identifies these coefficients with the universal antibracket coefficients. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n ≥ 2, ∀ c : ℕ → ℚ,\n      manettiRicciardiKoszul (n + 1) = ∑ i ∈ Icc 1 n, c i • (manettiRicciardiRho 1)^[n - i] (manettiRicciardiRho i (manettiRicciardiKoszul 1)) ↔\n        ∀ i ∈ Icc 1 n, c i = manettiRicciardiFormula n i) ∧\n    ∀ n ≥ 1, ∀ c : ℕ → ℚ,\n      manettiRicciardiKoszul (n + 1) = ∑ i ∈ Icc 1 n, c i • (manettiRicciardiRho 1)^[n - i] (manettiRicciardiRho i (manettiRicciardiKoszul 1)) →\n        ∀ i ∈ Icc 1 n, 0 < (-1) ^ n * c i\n",
+    "state": "preparing",
+    "target_digest": "bb123fa8ca9d862a10075355ed80104755fdcb65bc959503eed07c953440e388"
+  },
+  "target_id": "proposition"
+}
