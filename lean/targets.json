@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165456-E33C-ManettiRicciardiHigherAntibracketCoefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $n\\ge 2$ and $1\\le i\\le n$, prove that the rational coefficients $c_i^n$ from Theorem 2.3 are given by the following formula. Write\n$$\nA(n,j)=\\frac{n(n-1)-(j-1)(j-2)}{2},\\qquad B(j)=\\frac{(1-j)(j+2)}{2}.\n$$\nThen\n$$\nc_i^n=\\frac{(-1)^n\\prod_{j=2}^{i}A(n,j)}\n{\\sum_{h=2}^{n}h\\left(\\prod_{j=2}^{h}A(n,j)\\right)\n\\left(\\prod_{j=h}^{n-1}B(j)\\right)}.\n$$\nEach empty product equals $1$. Also prove $(-1)^n c_i^n>0$ for every $n\\ge i\\ge 1$.",
+          "title": "Manetti–Ricciardi Conjecture 2.4 on the coefficients of higher antibrackets",
+          "value": "The formula gives the rational coefficients in the universal expression for each higher antibracket as a sum of iterated adjoint actions of multiplication maps."
+        },
+        "zh": {
+          "statement": "证明对每个 $n\\ge 2$ 和 $1\\le i\\le n$，定理 2.3 的有理系数 $c_i^n$ 由下式给出。记\n$$\nA(n,j)=\\frac{n(n-1)-(j-1)(j-2)}{2},\\qquad B(j)=\\frac{(1-j)(j+2)}{2}.\n$$\n则\n$$\nc_i^n=\\frac{(-1)^n\\prod_{j=2}^{i}A(n,j)}\n{\\sum_{h=2}^{n}h\\left(\\prod_{j=2}^{h}A(n,j)\\right)\n\\left(\\prod_{j=h}^{n-1}B(j)\\right)}.\n$$\n每个空积都取 $1$。再证明对每个 $n\\ge i\\ge 1$，都有 $(-1)^n c_i^n>0$。",
+          "title": "Manetti–Ricciardi 关于高阶反括号系数的猜想 2.4",
+          "value": "该公式给出高阶反括号通用表达式中的有理系数。表达式的各项由乘法算子的伴随作用迭代得到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marco Manetti",
+          "Giulia Ricciardi"
+        ],
+        "locator": "arXiv:1509.09032v3. Section 2, Conjecture 2.4, printed and PDF page 5. The coefficients are defined in Theorem 2.3 on the same page.",
+        "path": "README.md",
+        "prior_credit": "Manetti and Ricciardi proved the existence and uniqueness of the universal coefficients in Theorem 2.3 and of their polynomial-model counterparts in Theorem 6.4. Their Lemma 6.3 relates the identities. Section 2, p. 3 gives the n = 1 value, and p. 5 records the authors’ finite verification through n = 12.",
+        "revision": "80442afd00ea6ceed0b79c31dc00dcb6997d919b",
+        "sha256": "da3f9823f9bcfe46ce10d1886128fc6f0050fbb12df81d9b6c8d4146359ab1de"
+      },
+      "state": "preparing",
+      "target_digest": "bb123fa8ca9d862a10075355ed80104755fdcb65bc959503eed07c953440e388"
+    }
+  }
 }
